@@ -1,0 +1,178 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id                 String   @id @default("default")
+  name               String
+  headline           String
+  subtitle           String
+  bio                String   @db.Text
+  aboutBio           String   @db.Text
+  researchFocus      String   @db.Text
+  availabilityText   String
+  location           String
+  email              String
+  phone              String
+  website            String
+  cvUrl              String
+  profileImageUrl    String
+  logoUrl            String
+  githubUrl          String
+  linkedinUrl        String
+  facebookUrl        String
+  instagramUrl       String
+  socialLinks        Json?
+  languages          String[]
+  seoTitle           String?
+  seoDescription     String?  @db.Text
+  showAwards         Boolean  @default(true)
+  showBlogs          Boolean  @default(true)
+  showCertifications Boolean  @default(true)
+  showClubs          Boolean  @default(true)
+  showStats          Boolean  @default(true)
+  updatedAt          DateTime @updatedAt
+}
+
+model Project {
+  id           String   @id @default(cuid())
+  title        String
+  slug         String   @unique
+  category     String
+  status       String   @default("Completed")
+  description  String   @db.Text
+  techStack    String[]
+  thumbnailUrl String?
+  liveUrl      String?
+  githubUrl    String?
+  featured     Boolean  @default(false)
+  isVisible    Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Publication {
+  id        String   @id @default(cuid())
+  title     String
+  venue     String
+  date      String
+  status    String
+  type      String
+  summary   String?  @db.Text
+  pdfUrl    String?
+  doiUrl    String?
+  featured  Boolean  @default(false)
+  isVisible Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Experience {
+  id           String   @id @default(cuid())
+  role         String
+  organization String
+  dateRange    String
+  location     String
+  description  String   @db.Text
+  isVisible    Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Education {
+  id          String   @id @default(cuid())
+  degree      String
+  institution String
+  dateRange   String
+  location    String
+  statusOrGpa String
+  link        String?
+  logoUrl     String?
+  isVisible   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SkillCategory {
+  id        String   @id @default(cuid())
+  name      String
+  skills    String[]
+  isVisible Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Certification {
+  id         String   @id @default(cuid())
+  title      String
+  issuer     String
+  instructor String?
+  date       String?
+  url        String?
+  isVisible  Boolean  @default(true)
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Club {
+  id           String   @id @default(cuid())
+  organization String
+  role         String
+  dateRange    String?
+  description  String?  @db.Text
+  isVisible    Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Award {
+  id             String   @id @default(cuid())
+  title          String
+  issuer         String
+  date           String
+  description    String?  @db.Text
+  certificateUrl String?
+  featured       Boolean  @default(false)
+  isVisible      Boolean  @default(true)
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model BlogPost {
+  id            String   @id @default(cuid())
+  title         String
+  slug          String   @unique
+  category      String   @default("Engineering")
+  excerpt       String   @db.Text
+  content       String   @db.Text
+  coverImageUrl String?
+  published     Boolean  @default(false)
+  featured      Boolean  @default(false)
+  publishedAt   String?
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
