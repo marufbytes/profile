@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *):not(.admin-light-scope, .admin-light-scope *));
+
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
+}
+
+.dark {
+  --background: #020617;
+  --foreground: #f1f5f9;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -18,11 +26,16 @@ html {
 }
 
 body {
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: var(--background);
+  color: var(--foreground);
   font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.admin-light-scope {
+  color-scheme: light;
+  color: #0f172a;
 }
 
 .hero-dot-pattern {
@@ -30,7 +43,16 @@ body {
   background-size: 22px 22px;
 }
 
+.dark .hero-dot-pattern {
+  background-image: radial-gradient(rgba(96, 165, 250, 0.13) 1px, transparent 1px);
+}
+
 ::selection {
   background-color: #dbeafe;
   color: #1e3a8a;
+}
+
+.dark ::selection {
+  background-color: rgba(37, 99, 235, 0.38);
+  color: #eff6ff;
 }

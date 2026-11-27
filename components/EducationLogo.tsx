@@ -44,7 +44,7 @@ export function EducationLogo({
       <img
         src={logoUrl!.trim()}
         alt={institution}
-        className="w-10 h-10 rounded-lg object-contain border border-slate-200 bg-white p-1 shrink-0"
+        className="w-10 h-10 rounded-lg object-contain border border-slate-200 dark:border-slate-700 bg-white dark:bg-white/95 p-1 shrink-0"
       />
     );
   }
@@ -54,7 +54,7 @@ export function EducationLogo({
   return (
     <div
       aria-label={institution}
-      className="w-10 h-10 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 font-semibold text-sm flex items-center justify-center shrink-0 select-none"
+      className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60 font-semibold text-sm flex items-center justify-center shrink-0 select-none"
     >
       {letter}
     </div>

@@ -11,5 +11,9 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <AdminShell>{children}</AdminShell>;
+  return (
+    <div className="admin-light-scope min-h-screen bg-slate-50 text-slate-900">
+      <AdminShell>{children}</AdminShell>
+    </div>
+  );
 }

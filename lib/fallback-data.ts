@@ -461,7 +461,7 @@ export const DEFAULT_EXPERIENCES: ExperienceData[] = [
     id: "exp-2",
     role: "Campus Ambassador",
     organization: "UpSkill Bangladesh",
-    dateRange: "12/2025 – Present",
+    dateRange: "12/2025 – 02/2026",
     location: "Remote",
     description:
       "Expanded organizational footprint on campus by promoting professional skill development initiatives and organizing targeted seminars.",

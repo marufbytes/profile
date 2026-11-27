@@ -20,7 +20,7 @@ export function Footer({
   }
 
   return (
-    <footer className="bg-slate-900 text-slate-300 border-t-2 border-blue-600/80 mt-auto">
+    <footer className="bg-slate-900 dark:bg-slate-950 text-slate-300 border-t-2 border-blue-600/80 dark:border-blue-500/60 mt-auto">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
           {/* Brand & Bio Summary */}
@@ -30,7 +30,7 @@ export function Footer({
                 <img
                   src={profile.logoUrl}
                   alt={profile.name}
-                  className="w-7 h-7 rounded-full object-cover border border-slate-700"
+                  className="w-7 h-7 rounded-full object-cover border border-slate-700 bg-white/95"
                 />
               )}
               <span className="text-base font-semibold text-white tracking-tight">
@@ -107,7 +107,7 @@ export function Footer({
                   rel="noopener noreferrer"
                   aria-label={item.platform}
                   title={item.platform}
-                  className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-white hover:border-blue-500 hover:bg-blue-600/20 transition-all"
+                  className="p-2 rounded-lg bg-slate-800/80 dark:bg-slate-900 border border-slate-700/80 dark:border-slate-800 text-slate-300 hover:text-white hover:border-blue-500 hover:bg-blue-600/20 transition-all"
                 >
                   <SocialPlatformIcon
                     platform={item.platform}
@@ -120,7 +120,7 @@ export function Footer({
                   href={`mailto:${profile.email}`}
                   aria-label="Email"
                   title={`Email ${profile.email}`}
-                  className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-white hover:border-blue-500 hover:bg-blue-600/20 transition-all"
+                  className="p-2 rounded-lg bg-slate-800/80 dark:bg-slate-900 border border-slate-700/80 dark:border-slate-800 text-slate-300 hover:text-white hover:border-blue-500 hover:bg-blue-600/20 transition-all"
                 >
                   <Mail className="w-4 h-4" />
                 </a>

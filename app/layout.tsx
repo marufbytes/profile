@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { getBlogPosts, getProfile } from "@/lib/data";
 
 const inter = Inter({
@@ -56,17 +57,20 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-slate-50/80 text-slate-900">
-        <Navbar
-          name={profile.name}
-          cvUrl={profile.cvUrl}
-          logoUrl={profile.logoUrl}
-          showBlogsLink={showBlogsLink}
-        />
-        <main className="flex-1">{children}</main>
-        <Footer profile={profile} showBlogsLink={showBlogsLink} />
+      <body className="min-h-full flex flex-col bg-slate-50/80 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+        <ThemeProvider>
+          <Navbar
+            name={profile.name}
+            cvUrl={profile.cvUrl}
+            logoUrl={profile.logoUrl}
+            showBlogsLink={showBlogsLink}
+          />
+          <main className="flex-1">{children}</main>
+          <Footer profile={profile} showBlogsLink={showBlogsLink} />
+        </ThemeProvider>
       </body>
     </html>
   );
