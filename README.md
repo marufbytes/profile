@@ -105,11 +105,11 @@ npm install
 Copy `.env.example` to `.env` and fill in your credentials:
 
 ```env
-DATABASE_URL="postgresql://user:password@your-neon-host/neondb?sslmode=require"
-ADMIN_EMAIL="your-admin-email@example.com"
-ADMIN_PASSWORD="your-secure-password"
-JWT_SECRET="your-long-random-secret-key"
-FORMSPREE_ENDPOINT="[https://formspree.io/f/your-form-id](https://formspree.io/f/your-form-id)"
+DATABASE_URL=""
+ADMIN_EMAIL=""
+ADMIN_PASSWORD=""
+JWT_SECRET=""
+FORMSPREE_ENDPOINT=""
 ```
 
 ### 4. Push the database schema and seed initial data
