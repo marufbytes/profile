@@ -569,10 +569,10 @@ export async function saveEducationAction(
     const isVisible = parseBool(formData, "isVisible", false);
     const sortOrder = Number(formData.get("sortOrder") ?? 0) || 0;
 
-    if (!degree || !institution || !dateRange) {
+    if (!degree || !institution) {
       return {
         success: false,
-        message: "Degree, institution, and date range are required.",
+        message: "Degree and institution are required.",
       };
     }
 

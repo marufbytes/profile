@@ -529,6 +529,30 @@ export const DEFAULT_EDUCATIONS: EducationData[] = [
     isVisible: true,
     sortOrder: 3,
   },
+  {
+    id: "edu-4",
+    degree: "Junior School Certificate (JSC)",
+    institution: "Maniknagar Model High School",
+    dateRange: "",
+    location: "Maniknagar, Dhaka",
+    statusOrGpa: "GPA: 4.86/5.00",
+    link: null,
+    logoUrl: "/assets/images/mmhs_logo.jpg",
+    isVisible: true,
+    sortOrder: 4,
+  },
+  {
+    id: "edu-5",
+    degree: "Primary School Certificate (PSC)",
+    institution: "Titia Government Primary School",
+    dateRange: "",
+    location: "",
+    statusOrGpa: "GPA: 4.83/5.00",
+    link: null,
+    logoUrl: null,
+    isVisible: true,
+    sortOrder: 5,
+  },
 ];
 
 export const DEFAULT_SKILL_CATEGORIES: SkillCategoryData[] = [

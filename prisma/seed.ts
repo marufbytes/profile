@@ -94,8 +94,20 @@ export async function runIdempotentSeed(
   }
 
   // 5. Education (degree + institution)
+  const existingSsc = await client.education.findFirst({
+    where: { institution: "Maniknagar Model High School" },
+    orderBy: { sortOrder: "asc" },
+  });
   for (const edu of DEFAULT_EDUCATIONS) {
-    const { id: _id, ...data } = edu;
+    const { id: _id, ...rawData } = edu;
+    const data =
+      rawData.degree === "Junior School Certificate (JSC)" && existingSsc
+        ? {
+            ...rawData,
+            location: existingSsc.location || rawData.location,
+            logoUrl: existingSsc.logoUrl ?? rawData.logoUrl,
+          }
+        : rawData;
     await sync(
       () =>
         client.education.findFirst({

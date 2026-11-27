@@ -18,6 +18,7 @@ import {
   getProfile,
   getSkillCategories,
 } from "@/lib/data";
+import { EducationLogo } from "@/components/EducationLogo";
 
 export const metadata: Metadata = {
   title: "About",
@@ -195,13 +196,11 @@ export default async function AboutPage() {
                   <span className="absolute -left-[31px] top-6 w-3 h-3 rounded-full bg-blue-600 ring-4 ring-blue-100" />
 
                   <div className="flex items-start gap-3">
-                    {edu.logoUrl && (
-                      <img
-                        src={edu.logoUrl}
-                        alt={edu.institution}
-                        className="w-10 h-10 rounded-lg object-contain border border-slate-200 bg-white p-1 shrink-0"
-                      />
-                    )}
+                    <EducationLogo
+                      degree={edu.degree}
+                      institution={edu.institution}
+                      logoUrl={edu.logoUrl}
+                    />
                     <div className="space-y-1 min-w-0">
                       <h3 className="text-base font-semibold text-slate-900 leading-snug">
                         {edu.degree}
@@ -221,18 +220,30 @@ export default async function AboutPage() {
                           {edu.institution}
                         </p>
                       )}
-                      <p className="text-xs text-slate-500">{edu.location}</p>
+                      {edu.location && (
+                        <p className="text-xs text-slate-500">{edu.location}</p>
+                      )}
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                    <span className="font-mono text-xs text-slate-500">
-                      {edu.dateRange}
-                    </span>
-                    <span className="font-mono text-xs font-medium px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200/60">
-                      {edu.statusOrGpa}
-                    </span>
-                  </div>
+                  {(edu.dateRange || edu.statusOrGpa) && (
+                    <div
+                      className={`flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 ${
+                        edu.dateRange ? "justify-between" : "justify-end"
+                      }`}
+                    >
+                      {edu.dateRange && (
+                        <span className="font-mono text-xs text-slate-500">
+                          {edu.dateRange}
+                        </span>
+                      )}
+                      {edu.statusOrGpa && (
+                        <span className="font-mono text-xs font-medium px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200/60">
+                          {edu.statusOrGpa}
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

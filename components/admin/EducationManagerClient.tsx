@@ -15,6 +15,7 @@ import {
   ConfirmDeleteModal,
   type ToastState,
 } from "@/components/admin/AdminUI";
+import { EducationLogo } from "@/components/EducationLogo";
 
 export function EducationManagerClient({
   initialEducations,
@@ -97,13 +98,11 @@ export function EducationManagerClient({
             }`}
           >
             <div className="flex items-center gap-3.5">
-              {edu.logoUrl && (
-                <img
-                  src={edu.logoUrl}
-                  alt={edu.institution}
-                  className="w-10 h-10 rounded-lg object-contain border border-slate-200 bg-white p-1 shrink-0"
-                />
-              )}
+              <EducationLogo
+                degree={edu.degree}
+                institution={edu.institution}
+                logoUrl={edu.logoUrl}
+              />
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-xs text-slate-400">
@@ -112,12 +111,16 @@ export function EducationManagerClient({
                   <h3 className="text-sm sm:text-base font-semibold text-slate-900">
                     {edu.degree}
                   </h3>
-                  <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200/60">
-                    {edu.statusOrGpa}
-                  </span>
+                  {edu.statusOrGpa && (
+                    <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200/60">
+                      {edu.statusOrGpa}
+                    </span>
+                  )}
                 </div>
                 <p className="text-xs text-slate-600">
-                  {edu.institution} · {edu.location} ({edu.dateRange})
+                  {edu.institution}
+                  {edu.location ? ` · ${edu.location}` : ""}
+                  {edu.dateRange ? ` (${edu.dateRange})` : ""}
                 </p>
               </div>
             </div>
@@ -208,12 +211,11 @@ export function EducationManagerClient({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs font-medium text-slate-700 mb-1">
-                Date Range *
+                Date Range (Optional)
               </label>
               <input
                 name="dateRange"
                 defaultValue={editing?.dateRange ?? ""}
-                required
                 placeholder="09/2023 – Present"
                 className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm font-mono"
               />
@@ -271,10 +273,11 @@ export function EducationManagerClient({
 
           <AssetUploadInput
             name="logoUrl"
-            label="Institution Logo (Upload Image or Paste Path/URL)"
+            label="Institution Logo (Upload Image, Paste Path/URL, or enter fallback letter e.g. P)"
             defaultValue={editing?.logoUrl ?? ""}
             accept="image/*"
             kind="image"
+            placeholder="/assets/images/aiub_logo.png or P (leave empty for auto letter badge)"
           />
 
           <div className="flex items-center justify-between pt-3 border-t border-slate-100">
