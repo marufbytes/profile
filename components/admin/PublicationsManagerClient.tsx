@@ -27,12 +27,7 @@ import {
   type ToastState,
 } from "@/components/admin/AdminUI";
 
-const PUB_TYPES = [
-  "Conference Paper",
-  "Journal Article",
-  "Main Author · Abstract",
-  "Preprint",
-];
+const PUB_TYPES = ["Full Paper", "Abstract", "Journal Article", "Preprint"];
 
 export function PublicationsManagerClient({
   initialPublications,
@@ -324,7 +319,7 @@ export function PublicationsManagerClient({
               <input
                 name="type"
                 list="pub-type-list"
-                defaultValue={editing?.type ?? "Conference Paper"}
+                defaultValue={editing?.type ?? "Full Paper"}
                 className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm"
               />
               <datalist id="pub-type-list">

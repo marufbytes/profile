@@ -373,7 +373,7 @@ export async function savePublicationAction(
     const venue = String(formData.get("venue") ?? "").trim();
     const date = String(formData.get("date") ?? "").trim();
     const status = String(formData.get("status") ?? "Accepted").trim();
-    const type = String(formData.get("type") ?? "Conference Paper").trim();
+    const type = String(formData.get("type") ?? "Full Paper").trim();
     const summary = String(formData.get("summary") ?? "").trim() || null;
     const pdfUrl = String(formData.get("pdfUrl") ?? "").trim() || null;
     const doiUrl = String(formData.get("doiUrl") ?? "").trim() || null;
@@ -1092,12 +1092,13 @@ export async function deleteContactMessageAction(
 export async function seedInitialPortfolioDataAction(): Promise<ActionResult> {
   try {
     await requireAdminAuth();
-    await runIdempotentSeed(prisma);
+    // Non-destructive: only creates missing records, never overwrites edits.
+    await runIdempotentSeed(prisma, { overwrite: false });
     revalidateAllPortfolioRoutes();
     return {
       success: true,
       message:
-        "Synced! All seed items safely upserted with zero duplicate records.",
+        "Done! Missing seed records were added. Existing records were left untouched.",
     };
   } catch (err) {
     return {

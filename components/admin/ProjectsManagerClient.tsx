@@ -327,7 +327,7 @@ export function ProjectsManagerClient({
                 name="title"
                 defaultValue={editing?.title ?? ""}
                 required
-                placeholder="Civic Issue Reporting & Tracking Platform"
+                placeholder="Civic-Tracker"
                 className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm"
               />
             </div>

@@ -216,7 +216,7 @@ export const DEFAULT_PROFILE: ProfileData = {
 export const DEFAULT_PROJECTS: ProjectData[] = [
   {
     id: "proj-1",
-    title: "Civic Issue Reporting & Tracking Platform",
+    title: "Civic-Tracker",
     slug: "civic-issue-reporting-tracking-platform",
     category: "Full-Stack",
     status: "Completed",
@@ -356,10 +356,11 @@ export const DEFAULT_PUBLICATIONS: PublicationData[] = [
     id: "pub-1",
     title:
       "Equal Loss, Unequal Failures: How Transmission Gap Structure Affects Acoustic Machine-Fault Detection",
-    venue: "ICREST 2027",
+    venue:
+      "International Conference on Robotics, Electrical and Signal Processing Techniques (ICREST 2027), AIUB",
     date: "2027",
     status: "Accepted",
-    type: "Conference Paper",
+    type: "Full Paper",
     summary:
       "Investigates how the structure of missing audio segments impacts acoustic machine-fault detection accuracy, showing that identical data loss rates produce vastly different failure modes depending on gap patterns.",
     pdfUrl: null,
@@ -373,10 +374,10 @@ export const DEFAULT_PUBLICATIONS: PublicationData[] = [
     title:
       "Seasonality-Aware Explainable Electricity Demand Forecasting for Power System Operators",
     venue:
-      "14th International Conference on Electrical and Computer Engineering (ICECE 2026)",
+      "14th International Conference on Electrical and Computer Engineering (ICECE 2026), BUET",
     date: "2026",
     status: "Accepted",
-    type: "Conference Paper",
+    type: "Full Paper",
     summary:
       "Uses LightGBM and TreeSHAP to forecast hourly electricity demand and generate plain-language anomaly summaries for power system operators—reducing RMSE by 62.51% over a 1-hour baseline with 98.90% explanation alignment.",
     pdfUrl: null,
@@ -393,9 +394,8 @@ export const DEFAULT_PUBLICATIONS: PublicationData[] = [
       "International Conference on Electronics and Informatics 2026 (ICEI 2026), Atomic Energy Centre, Dhaka",
     date: "05/2026",
     status: "Presented",
-    type: "Main Author · Abstract",
-    summary:
-      "Analyzes advanced instrumentation and automated safety control architectures for civilian nuclear power operations in Bangladesh.",
+    type: "Abstract",
+    summary: null,
     pdfUrl: "/assets/files/Publications/atomic_paper.pdf",
     doiUrl: null,
     featured: true,
@@ -405,13 +405,12 @@ export const DEFAULT_PUBLICATIONS: PublicationData[] = [
   {
     id: "pub-4",
     title:
-      "Cost-Benefit Analysis of PPP Models in Urban Solid Waste Management: Evidence from Bangladesh",
-    venue: "United International University",
+      "Cost-Benefit Analysis of PPP (Public-Private Partnership) Models in Urban Solid Waste Management: Evidence from Bangladesh",
+    venue: "United International University, Dhaka, Bangladesh",
     date: "03/2026",
     status: "Accepted",
-    type: "Main Author · Abstract",
-    summary:
-      "Evaluates Public-Private Partnership frameworks and operational sustainability metrics for municipal solid waste management across major urban centers in Bangladesh.",
+    type: "Abstract",
+    summary: null,
     pdfUrl: "/assets/files/Publications/uiu_paper.pdf",
     doiUrl: null,
     featured: false,
@@ -422,12 +421,11 @@ export const DEFAULT_PUBLICATIONS: PublicationData[] = [
     id: "pub-5",
     title:
       "Digital Payment Ecosystem in Bangladesh: Opportunities and Cybersecurity Challenges",
-    venue: "University of Dhaka",
+    venue: "University of Dhaka, Dhaka, Bangladesh",
     date: "01/2026",
     status: "Presented",
-    type: "Main Author · Abstract",
-    summary:
-      "Examines mobile financial services (MFS) growth, digital payment interoperability, and emerging threat vectors in Bangladesh's financial infrastructure.",
+    type: "Abstract",
+    summary: null,
     pdfUrl: "/assets/files/Publications/Digital_Payment_Ecosystem.pdf",
     doiUrl: null,
     featured: true,
@@ -438,12 +436,11 @@ export const DEFAULT_PUBLICATIONS: PublicationData[] = [
     id: "pub-6",
     title:
       "Productivity & Fatigue: Assessing Eye Strain and Fatigue During Extended Workdays in Various Lighting Conditions",
-    venue: "Barishal University",
+    venue: "Barishal University, Barishal, Bangladesh",
     date: "09/2025",
     status: "Presented",
-    type: "Main Author · Abstract",
-    summary:
-      "Empirical assessment of visual fatigue, ambient illumination, and ergonomic factors affecting cognitive output during prolonged software engineering and study sessions.",
+    type: "Abstract",
+    summary: null,
     pdfUrl: "/assets/files/Publications/barishal_university_paper.pdf",
     doiUrl: null,
     featured: false,
@@ -506,7 +503,7 @@ export const DEFAULT_EDUCATIONS: EducationData[] = [
     institution: "American International University-Bangladesh (AIUB)",
     dateRange: "09/2023 – Present",
     location: "Kuril, Dhaka",
-    statusOrGpa: "10th Semester",
+    statusOrGpa: "CGPA: 3.88/4.00 · Major in Information Systems · 10th Semester",
     link: "https://www.aiub.edu/",
     logoUrl: "/assets/images/aiub_logo.png",
     isVisible: true,
@@ -627,7 +624,7 @@ export const DEFAULT_CLUBS: ClubData[] = [
     id: "club-1",
     organization:
       "Engineering Students' Association of Bangladesh (ESAB) AIUB Unit Face",
-    role: "General Member",
+    role: "Web Developer & Event Organizer",
     dateRange: "Jun 2026 – Present",
     description: null,
     isVisible: true,
