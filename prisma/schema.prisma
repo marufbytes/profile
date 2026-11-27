@@ -60,6 +60,7 @@ model Project {
 model Publication {
   id        String   @id @default(cuid())
   title     String
+  conference String   @default("")
   venue     String
   date      String
   status    String

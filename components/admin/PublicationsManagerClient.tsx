@@ -54,6 +54,7 @@ export function PublicationsManagerClient({
         !q ||
         p.title.toLowerCase().includes(q) ||
         p.venue.toLowerCase().includes(q) ||
+        p.conference.toLowerCase().includes(q) ||
         p.type.toLowerCase().includes(q);
       return matchesStatus && matchesSearch;
     });
@@ -193,7 +194,8 @@ export function PublicationsManagerClient({
               <h3 className="text-sm sm:text-base font-semibold text-slate-900">
                 {pub.title}
               </h3>
-              <p className="text-xs text-slate-600">{pub.venue}</p>
+              <p className="text-xs text-slate-600">{pub.conference}</p>
+              <p className="text-xs text-slate-500">{pub.venue}</p>
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5 shrink-0">
@@ -300,10 +302,23 @@ export function PublicationsManagerClient({
             />
           </div>
 
+          <div>
+            <label className="block text-xs font-medium text-slate-700 mb-1">
+              Conference (full name with acronym) *
+            </label>
+            <input
+              name="conference"
+              defaultValue={editing?.conference ?? ""}
+              required
+              placeholder="14th International Conference on ... (ICECE 2026)"
+              className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm"
+            />
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-medium text-slate-700 mb-1">
-                Venue / Conference / Journal *
+                Venue (Institution, City, Country) *
               </label>
               <input
                 name="venue"

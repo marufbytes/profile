@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   ExternalLink,
   FileText,
+  MapPin,
 } from "lucide-react";
 import { getPublications } from "@/lib/data";
 
@@ -73,9 +74,15 @@ export default async function PublicationsPage() {
                   <h2 className="text-base sm:text-lg font-semibold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
                     {pub.title}
                   </h2>
-                  <div className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-700">
-                    <BookOpen className="w-4 h-4 text-blue-600 shrink-0" />
-                    <span>{pub.venue}</span>
+                  <div className="space-y-1">
+                    <div className="flex items-start gap-1.5 text-xs sm:text-sm font-medium text-slate-800">
+                      <BookOpen className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                      <span>{pub.conference}</span>
+                    </div>
+                    <div className="flex items-start gap-1.5 text-xs sm:text-sm text-slate-600">
+                      <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                      <span>{pub.venue}</span>
+                    </div>
                   </div>
                   {pub.summary && (
                     <p className="text-sm text-slate-600 leading-relaxed pt-0.5">

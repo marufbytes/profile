@@ -54,6 +54,7 @@ export interface ProjectData {
 export interface PublicationData {
   id: string;
   title: string;
+  conference: string;
   venue: string;
   date: string;
   status: string;
@@ -354,15 +355,13 @@ export const DEFAULT_PROJECTS: ProjectData[] = [
 export const DEFAULT_PUBLICATIONS: PublicationData[] = [
   {
     id: "pub-1",
-    title:
-      "Equal Loss, Unequal Failures: How Transmission Gap Structure Affects Acoustic Machine-Fault Detection",
-    venue:
-      "International Conference on Robotics, Electrical and Signal Processing Techniques (ICREST 2027), AIUB",
-    date: "2027",
+    title: "Equal Loss, Unequal Failures: How Transmission Gap Structure Affects Acoustic Machine-Fault Detection",
+    conference: "5th International Conference on Robotics, Electrical and Signal Processing Techniques (ICREST 2027)",
+    venue: "AIUB, Dhaka, Bangladesh",
+    date: "12/2026",
     status: "Accepted",
     type: "Full Paper",
-    summary:
-      "Investigates how the structure of missing audio segments impacts acoustic machine-fault detection accuracy, showing that identical data loss rates produce vastly different failure modes depending on gap patterns.",
+    summary: "Investigates how the structure of missing audio segments impacts acoustic machine-fault detection accuracy, showing that identical data loss rates produce vastly different failure modes depending on gap patterns.",
     pdfUrl: null,
     doiUrl: null,
     featured: true,
@@ -371,15 +370,13 @@ export const DEFAULT_PUBLICATIONS: PublicationData[] = [
   },
   {
     id: "pub-2",
-    title:
-      "Seasonality-Aware Explainable Electricity Demand Forecasting for Power System Operators",
-    venue:
-      "14th International Conference on Electrical and Computer Engineering (ICECE 2026), BUET",
-    date: "2026",
+    title: "Seasonality-Aware Explainable Electricity Demand Forecasting for Power System Operators",
+    conference: "14th International Conference on Electrical and Computer Engineering (ICECE 2026)",
+    venue: "BUET, Dhaka, Bangladesh",
+    date: "10/2026",
     status: "Accepted",
     type: "Full Paper",
-    summary:
-      "Uses LightGBM and TreeSHAP to forecast hourly electricity demand and generate plain-language anomaly summaries for power system operators—reducing RMSE by 62.51% over a 1-hour baseline with 98.90% explanation alignment.",
+    summary: "Uses LightGBM and TreeSHAP to forecast hourly electricity demand and generate plain-language anomaly summaries for power system operators—reducing RMSE by 62.51% over a 1-hour baseline with 98.90% explanation alignment.",
     pdfUrl: null,
     doiUrl: null,
     featured: true,
@@ -388,10 +385,9 @@ export const DEFAULT_PUBLICATIONS: PublicationData[] = [
   },
   {
     id: "pub-3",
-    title:
-      "Advanced Nuclear Energy Control Systems for Enhanced Operational Safety in Bangladesh's Civilian Nuclear Programs",
-    venue:
-      "International Conference on Electronics and Informatics 2026 (ICEI 2026), Atomic Energy Centre, Dhaka",
+    title: "Advanced Nuclear Energy Control Systems for Enhanced Operational Safety in Bangladesh's Civilian Nuclear Programs",
+    conference: "International Conference on Electronics and Informatics 2026 (ICEI 2026)",
+    venue: "Atomic Energy Centre, Dhaka, Bangladesh",
     date: "05/2026",
     status: "Presented",
     type: "Abstract",
@@ -404,9 +400,9 @@ export const DEFAULT_PUBLICATIONS: PublicationData[] = [
   },
   {
     id: "pub-4",
-    title:
-      "Cost-Benefit Analysis of PPP (Public-Private Partnership) Models in Urban Solid Waste Management: Evidence from Bangladesh",
-    venue: "United International University, Dhaka, Bangladesh",
+    title: "Cost-Benefit Analysis of PPP (Public-Private Partnership) Models in Urban Solid Waste Management: Evidence from Bangladesh",
+    conference: "8th International Conference on Sustainable Development (ICSD 2026)",
+    venue: "United International University (UIU), Dhaka, Bangladesh",
     date: "03/2026",
     status: "Accepted",
     type: "Abstract",
@@ -419,9 +415,9 @@ export const DEFAULT_PUBLICATIONS: PublicationData[] = [
   },
   {
     id: "pub-5",
-    title:
-      "Digital Payment Ecosystem in Bangladesh: Opportunities and Cybersecurity Challenges",
-    venue: "University of Dhaka, Dhaka, Bangladesh",
+    title: "Digital Payment Ecosystem in Bangladesh: Opportunities and Cybersecurity Challenges",
+    conference: "International Conference on Applied Statistics and Data Science 2025 (ICASDS 2025)",
+    venue: "University of Dhaka, Bangladesh",
     date: "01/2026",
     status: "Presented",
     type: "Abstract",
@@ -434,10 +430,10 @@ export const DEFAULT_PUBLICATIONS: PublicationData[] = [
   },
   {
     id: "pub-6",
-    title:
-      "Productivity & Fatigue: Assessing Eye Strain and Fatigue During Extended Workdays in Various Lighting Conditions",
-    venue: "Barishal University, Barishal, Bangladesh",
-    date: "09/2025",
+    title: "Productivity & Fatigue: Assessing Eye Strain and Fatigue During Extended Workdays in Various Lighting Conditions",
+    conference: "BURS 1st National Youth Research Summit 2025",
+    venue: "University of Barishal, Barishal, Bangladesh",
+    date: "10/2025",
     status: "Presented",
     type: "Abstract",
     summary: null,

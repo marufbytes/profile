@@ -268,8 +268,12 @@ export default async function HomePage() {
                     <h3 className="text-sm sm:text-base font-semibold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
                       {pub.title}
                     </h3>
-                    <p className="text-xs sm:text-sm font-medium text-slate-600 flex items-center gap-1.5">
-                      <BookOpen className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                    <p className="text-xs sm:text-sm font-medium text-slate-700 flex items-start gap-1.5">
+                      <BookOpen className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
+                      <span>{pub.conference}</span>
+                    </p>
+                    <p className="text-xs text-slate-500 flex items-start gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
                       <span>{pub.venue}</span>
                     </p>
                     {pub.summary && (

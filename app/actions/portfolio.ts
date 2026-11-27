@@ -370,6 +370,7 @@ export async function savePublicationAction(
 
     const id = String(formData.get("id") ?? "").trim();
     const title = String(formData.get("title") ?? "").trim();
+    const conference = String(formData.get("conference") ?? "").trim();
     const venue = String(formData.get("venue") ?? "").trim();
     const date = String(formData.get("date") ?? "").trim();
     const status = String(formData.get("status") ?? "Accepted").trim();
@@ -381,15 +382,16 @@ export async function savePublicationAction(
     const isVisible = parseBool(formData, "isVisible", false);
     const sortOrder = Number(formData.get("sortOrder") ?? 0) || 0;
 
-    if (!title || !venue || !date) {
+    if (!title || !conference || !venue || !date) {
       return {
         success: false,
-        message: "Title, venue, and date are required.",
+        message: "Title, conference, venue, and date are required.",
       };
     }
 
     const payload = {
       title,
+      conference,
       venue,
       date,
       status,
