@@ -122,7 +122,7 @@ export default async function PublicationsPage() {
                       className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-300 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-500/50 px-3 py-1.5 rounded-lg transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
-                      <span>External / DOI</span>
+                      <span>View</span>
                     </a>
                   )}
                 </div>
